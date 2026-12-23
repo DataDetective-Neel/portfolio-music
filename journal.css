@@ -1,0 +1,60 @@
+#lamp,#lens,.dismiss{background:none;color:var(--accent);margin-left:16px;padding:4px}
+.cord{transform-origin:32px 23px}
+#lamp:active .cord{transform:scaleY(1.5)}
+#lamp[aria-pressed=true] svg{animation:swing .55s;filter:drop-shadow(0 4px 6px #f6c96188)}
+@keyframes swing{30%{transform:rotate(-14deg)}70%{transform:rotate(8deg)}}
+.secret{display:none;color:var(--accent)}
+.detective .secret{display:block}
+.banner{display:block;width:100%;height:180px;animation:spread .4s}
+@keyframes spread{from{clip-path:inset(40% 20%)}to{clip-path:inset(0)}}
+.moving{stroke-width:3;transform-origin:center;transform-box:fill-box}
+.other-work button:hover .moving,.banner .moving{animation:trace 1.6s ease-in-out infinite alternate}
+@keyframes trace{from{opacity:.25;stroke-dasharray:1 80}to{opacity:1;stroke-dasharray:80 1}}
+[data-project=ib]:hover .moving{animation:scan 1s infinite alternate!important}
+@keyframes scan{from{transform:translateX(-12px)}to{transform:translateX(10px)}}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:3%;padding:20px 3% 0;border-bottom:15px solid #936a4b;box-shadow:0 14px 14px -13px #50351c88}
+.volume{display:flex;flex-direction:column;justify-content:space-between;align-items:center;aspect-ratio:.76;width:100%;background:#405975;color:#ffefcf;box-shadow:inset 7px 0 6px #0003,3px 2px 2px #3223;outline:1px solid #ffeabd89;outline-offset:-10px;border-radius:6px 2px 1px 3px;padding:13% 8%;position:relative;transition:transform .3s}
+.volume:nth-child(2){background:#793e4d}
+.volume:nth-child(3){background:#456755}
+.volume:last-child{background:#706085}
+.volume:last-child:after{content:'';position:absolute;top:0;right:15%;width:8%;height:18%;background:#edc37b;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.volume strong{font:500 clamp(18px,2.25vw,32px)/1.12 var(--serif)}
+.volume small,#reader small{font:10px var(--mono);letter-spacing:1px}
+.volume svg{width:95%}
+.volume:hover,.volume:focus-visible{transform:translateY(-12px) rotate(-2deg);outline-color:white}
+#reader[open]{animation:spread .32s}
+.dismiss{position:absolute;top:8px;right:12px;font-size:26px}
+#pages{min-height:220px;font:19px/1.6 Georgia;transform-origin:left}
+.pager{display:flex;justify-content:space-between;align-items:center;font:11px var(--mono)}
+.pager button,#studio button,#ticket{background:var(--ink);color:var(--paper);padding:10px;font:11px var(--mono);margin:2px}
+button:disabled{opacity:.45;cursor:default}
+#studio{border-block:1px dashed var(--line);padding:8px 0;margin-top:14px}
+#erase{touch-action:none;user-select:none}
+#erase.charging{background:var(--accent)}
+#ticket{width:100%;margin-top:12px}
+.night{--paper:#282522;--ink:#f6e9ce;--muted:#d2c5ae;--accent:#eac17e;--line:#585048;color-scheme:dark}
+body{transition:background .45s,color .4s}
+.night .hero-art svg,.night .note svg{color:#ebcd92}
+.night .hero-art path[fill]:not([fill^=url]){fill:#342f28}
+.night .hero-art [stroke="#853b40"]{stroke:#eac17e}
+.night :is(.note,.instrument-buttons button,#find,.tabla-trigger,#case-title~.case-stack,.palette-results .selected,.command-result:hover,#explore-menu a:hover,#explore-menu a:focus){background-color:#39342e;color:var(--ink)}
+.night .note{border-color:var(--line)}
+.night :is(#dialog-content p:not(.eyebrow),.note p:not(.handwritten)){color:var(--muted)}
+.night .watch{background:#203c38;--signal:#acdcca!important;color:#eeebd6}
+.night .loop{background:#51333b;--signal:#f4c4ac;color:#fff1db}
+.night .console button,.night #keys button:not(.sharp),.night #find.charging{color:#292521}
+.night .other-work button{background:color-mix(in srgb,var(--wash) 13%,#242224)}
+.night .other-work svg:first-child,.night .banner{filter:invert(1) hue-rotate(180deg)}
+.night .tabla-fill{fill:#ecb76f}
+.night .tabla-hint{color:#282522;background:#ecbd79}
+@media(max-width:760px){
+.shelf{grid-template-columns:1fr 1fr;gap:22px 14px}
+.volume small{font-size:8px;letter-spacing:0}
+.volume{aspect-ratio:.71}
+#lamp{margin-left:5px}
+header nav{gap:10px}
+#lamp svg{width:31px}
+footer .handwritten{line-height:1.4}
+}
+@media(prefers-reduced-motion:reduce){[data-project=ib]:hover .moving{animation:none!important}}
+.invite.away .tabla-trigger:not(:hover):not(:focus-visible) .tabla-hint{display:none}
